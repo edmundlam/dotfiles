@@ -86,6 +86,7 @@ cask 'pycharm'
 # cask 'slack'
 cask 'sublime-text'
 cask 'bruno'			# offline-first open-source API client
+cask 'herdr-app'		# Terminals and coding agents, ~/.config/herdr-app
 
 
 # Fonts
