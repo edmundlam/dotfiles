@@ -5,6 +5,8 @@ Add a line there for every user-visible change made here.
 This folder lives in the dotfiles repo (`~/workspace/github/dotfiles/herdr-app`, symlinked from `~/.config/herdr-app`).
 Its `.gitignore` tracks only Edmund's files (`my-*` layouts and mods, `keys.json`, `settings.json`, this file,
 `changelog.md`). Commit changes in dotfiles.
+Quit Herdr before checking out a dotfiles commit that doesn't have `herdr-app/` (anything before the Herdr merge):
+git deletes these files, and a running Herdr replaces them with its defaults.
 
 - Active layout: `my-layout`, a clone of `main` whose agents block uses `my-agents` instead of `agents`.
 - `mods/my-agents/`: a clone of the shipped `agents` mod. Added a copy button (`copy.svg`) on hovered Claude Code rows
