@@ -1,8 +1,9 @@
 # Track only Edmund's own files. Herdr rewrites everything else (AGENTS.md, *.d.ts, frame/, shipped layouts
-# and mods, state like view.json). History of the changes: ~/workspace/poka/local-assistant/docs/herdr/changelog.md
+# and mods, state like view.json). History of the changes: changelog.md
 /*
 !/.gitignore
 !/AGENTS.local.md
+!/changelog.md
 !/keys.json
 !/settings.json
 !/programs.json

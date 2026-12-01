@@ -1,13 +1,14 @@
 # Edmund's Herdr setup
 
-History of these changes (what, why, dead ends): `~/workspace/poka/local-assistant/docs/herdr/changelog.md`.
+History of these changes (what, why, dead ends): `changelog.md` in this folder.
 Add an entry there for every change made here.
-This folder is a git repo: `.gitignore` tracks only Edmund's files (`my-*` layouts and mods, `keys.json`,
-`settings.json`, this file). Commit changes here too.
+This folder lives in the dotfiles repo (`~/workspace/github/dotfiles/herdr-app`, symlinked from `~/.config/herdr-app`).
+Its `.gitignore` tracks only Edmund's files (`my-*` layouts and mods, `keys.json`, `settings.json`, this file,
+`changelog.md`). Commit changes in dotfiles.
 
 - Active layout: `my-layout`, a clone of `main` whose agents block uses `my-agents` instead of `agents`.
 - `mods/my-agents/`: a clone of the shipped `agents` mod. Added a copy button (`copy.svg`) on hovered Claude Code rows
-  that copies the session's Claude Code agent ID (the name `ListAgents` / `SendMessage` use, e.g. `local-assistant-0e`).
+  that copies the session's Claude Code agent ID (the name `ListAgents` / `SendMessage` use, e.g. `dotfiles-0e`).
   Lookup: `hc get <terminal> --json` → `.foreground.pid` → `~/.claude/sessions/<pid>.json` → `.name` → `pbcopy`.
   Local terminals only. The button's click calls `stop_propagation`, so clicking the row still focuses the agent.
 - `my-layout` also uses `my-spaces` (clone of `spaces`) whose right-click opens `my-menu` (clone of `menu`), where the
