@@ -117,3 +117,9 @@ weather() { curl -4 en.wttr.in/${1:-"montreal"} }
 # Git checkout with branch name autocomplete using fzf (from: https://elijahmanor.com/byte/git-recent-branches)
 alias cb='git branch --sort=-committerdate | fzf --header Checkout | xargs git checkout'
 alias gits='git s'
+
+cw() {
+  local dir
+  dir=$(git worktree list | fzf | awk '{print $1}') || return
+  [ -n "$dir" ] && cd "$dir"
+}

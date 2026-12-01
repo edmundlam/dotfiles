@@ -90,6 +90,8 @@
 
     ifl = !git-ifl
 
+    local-clean = ! git remote update --prune | git branch -vv | awk '/: gone]/{print $1}' | xargs git branch -D
+
 [apply]
     # Detect whitespace errors when applying a patch
     whitespace = fix

@@ -36,3 +36,13 @@ Thumbs.db
 
 # Run configurations
 *.xml
+
+# Claude configurations
+# .claude/
+.claude/settings.local.json
+
+# Local notes and agent handoffs
+local_notes
+context
+CLAUDE.local.md
+kickoff-team-config.yaml
