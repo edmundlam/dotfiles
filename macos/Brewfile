@@ -71,8 +71,9 @@ cask 'session-manager-plugin'
 # brew 'libmaxminddb' # for GeoIP
 # brew 'libpng'
 # brew 'libpq', link: true
-cask 'docker'
+cask 'docker-desktop'
 brew 'docker-compose'   # Docker without the hassle
+cask 'devtoys'
 
 
 # Apps
@@ -85,7 +86,7 @@ cask 'pycharm'
 cask 'sublime-text'
 cask 'bruno'			# offline-first open-source API client
 cask 'herdr-app'		# Terminals and coding agents, ~/.config/herdr-app
-
+cask 'claude-code'
 
 # Fonts
 cask 'font-fira-code'
