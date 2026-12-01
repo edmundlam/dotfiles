@@ -1,7 +1,7 @@
 # Edmund's Herdr setup
 
-History of these changes (what, why, dead ends): `changelog.md` in this folder.
-Add an entry there for every change made here.
+Release notes: `changelog.md` in this folder.
+Add a line there for every user-visible change made here.
 This folder lives in the dotfiles repo (`~/workspace/github/dotfiles/herdr-app`, symlinked from `~/.config/herdr-app`).
 Its `.gitignore` tracks only Edmund's files (`my-*` layouts and mods, `keys.json`, `settings.json`, this file,
 `changelog.md`). Commit changes in dotfiles.
