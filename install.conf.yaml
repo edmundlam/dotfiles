@@ -10,6 +10,9 @@
     ~/.config/karabiner.edn: karabiner/karabiner.edn
     ~/.hammerspoon: hammerspoon
 
+    # Herdr (terminals and coding agents): my-* layouts and mods, keys, settings
+    ~/.config/herdr-app: herdr-app
+
 
 - shell:
     - description: Validating sudo credentials
