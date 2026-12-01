@@ -95,7 +95,7 @@ HISTSIZE=10000000
 SAVEHIST=$HISTSIZE
 
 
-eval "$(zoxide init --cmd cd zsh)"
+
 eval "$(fzf --zsh)"
 eval "$(pyenv init -)"
 eval "$(atuin init zsh --disable-up-arrow)"
@@ -109,3 +109,7 @@ eval "$(atuin init zsh --disable-up-arrow)"
 fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 zstyle ':completion:*' menu select
+
+export PATH="$PATH:$HOME/.lmstudio/bin"  # LM Studio CLI (lms)
+
+eval "$(zoxide init --cmd cd zsh)"
