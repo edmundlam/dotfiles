@@ -13,6 +13,9 @@ git deletes these files, and a running Herdr replaces them with its defaults.
   that copies the session's Claude Code agent ID (the name `ListAgents` / `SendMessage` use, e.g. `dotfiles-0e`).
   Lookup: `hc get <terminal> --json` → `.foreground.pid` → `~/.claude/sessions/<pid>.json` → `.name` → `pbcopy`.
   Local terminals only. The button's click calls `stop_propagation`, so clicking the row still focuses the agent.
+- `keys.json` binds `f8` to `my-agents.copy-focused`: `copyFocusedAgentId` in `main.js` copies the focused pane's
+  Claude agent ID (same lookup as the button) or notifies "Not a local Claude session". Needs the sidebar shown.
+  Backup: `keys.json.bak-2026-12-01-f8`.
 - `my-layout` also uses `my-spaces` (clone of `spaces`) whose right-click opens `my-menu` (clone of `menu`), where the
   space menu's item is "Rename space" with the current name prefilled. The tab bar still uses Herdr's `menu`.
 - Right-click an agent row in `my-agents`: menu with Rename tab (prompt prefilled with the shown name), Copy agent ID, Pin/Unpin, New terminal here,

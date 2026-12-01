@@ -118,11 +118,12 @@ export default class Agents extends View {
     if (!this.pendingPins.length) localStorage.removeItem("pins");
     this.migratingPins = new Set();
     cx.timer.every(30000, (cx) => cx.notify());
-    // "my-agents.back" / "my-agents.forward" in keys.json; Karabiner sends those keys for the mouse's back/forward buttons.
+    // "my-agents.back" / "my-agents.forward" in keys.json; Hammerspoon sends those keys for the mouse's back/forward buttons.
     this.history = new FocusHistory();
     cx.spawn(async (cx) => {
       for (;;) {
         const command = await nextCommand();
+        if (command === "copy-focused") { this.copyFocusedAgentId(); continue; }
         if (command !== "back" && command !== "forward") continue;
         const live = new Set(terminals().filter((t) => t.state === "live").map((t) => t.address));
         const target = this.history[command]((address) => live.has(address));
@@ -130,6 +131,14 @@ export default class Agents extends View {
         cx.notify();
       }
     });
+  }
+
+  // "my-agents.copy-focused" (F8 in keys.json): copies the focused pane's Claude agent ID; other panes get a notice.
+  copyFocusedAgentId() {
+    const f = focused();
+    const a = agents().find((a) => a.address === f?.agent || a.address === f?.terminal);
+    if (a?.app === "claude-code" && !a.address.includes("/")) copyClaudeAgentId(a.address);
+    else notify({ title: "Not a local Claude session", level: "info", timeout: 2000 });
   }
 
   // Stamps agents whose state changed. Done and idle count as one: looking at a

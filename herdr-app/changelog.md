@@ -9,6 +9,8 @@ so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layo
 
 ### New
 
+- **F8 copies the agent ID.** Pressing F8 in a Claude Code pane copies its agent ID; in any other pane it
+  says it isn't a Claude session.
 - **Config in dotfiles.** `./install` installs Herdr and links `~/.config/herdr-app`, so the setup moves to any Mac.
 - **Rename tab / Rename space.** The right-click menus say what they rename, and the prompt opens with the current
   name filled in.
@@ -25,4 +27,4 @@ so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layo
 - The agent menu has no keyboard navigation; Esc or a click outside closes it.
 - The tab bar's right-click still uses Herdr's own menu, so its Rename opens a blank prompt.
 - Saving an unchanged name on an unnamed tab or space fixes the name: it stops following the repo or Claude's title.
-- Copy agent ID works only for Claude sessions on this Mac.
+- Copy agent ID works only for Claude sessions on this Mac, and F8 only while the agents sidebar is shown.
