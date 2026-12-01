@@ -1,0 +1,28 @@
+# Herdr changelog
+
+What changed in my Herdr setup, newest first. `AGENTS.local.md` describes how it works; the code is in this folder.
+
+Everything runs from clones of Herdr's shipped layout and mods (`my-layout`, `my-agents`, `my-menu`, `my-spaces`),
+so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layout.switch '{"name":"main"}'`.
+
+## 2026-12-01
+
+### New
+
+- **Config in dotfiles.** `./install` installs Herdr and links `~/.config/herdr-app`, so the setup moves to any Mac.
+- **Rename tab / Rename space.** The right-click menus say what they rename, and the prompt opens with the current
+  name filled in.
+- **Right-click menu on agents.** Right-clicking an agent in the agents sidebar offers Rename tab, Copy agent ID,
+  Pin/Unpin, New terminal here, New Claude session here and Close.
+- **Mouse back/forward.** The mouse back and forward buttons move through the agents and terminals you focused, like a
+  browser. Needs Hammerspoon with Accessibility access.
+- **Copy agent ID.** Hovering a Claude Code agent shows a copy button that copies its agent ID (the name `ListAgents`
+  and `SendMessage` use).
+
+### Known limits
+
+- Mouse back/forward works only while the agents sidebar is shown, and its history resets when Herdr restarts.
+- The agent menu has no keyboard navigation; Esc or a click outside closes it.
+- The tab bar's right-click still uses Herdr's own menu, so its Rename opens a blank prompt.
+- Saving an unchanged name on an unnamed tab or space fixes the name: it stops following the repo or Claude's title.
+- Copy agent ID works only for Claude sessions on this Mac.
