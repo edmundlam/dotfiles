@@ -40,3 +40,4 @@ Thumbs.db
 # context folders
 context/
 .claude/settings.local.json
+.pi/settings.json
