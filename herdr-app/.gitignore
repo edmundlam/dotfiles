@@ -1,0 +1,17 @@
+# Track only Edmund's own files. Herdr rewrites everything else (AGENTS.md, *.d.ts, frame/, shipped layouts
+# and mods, state like view.json). History of the changes: changelog.md
+/*
+!/.gitignore
+!/AGENTS.local.md
+!/changelog.md
+!/keys.json
+!/settings.json
+!/programs.json
+!/layouts/
+/layouts/*
+!/layouts/my-*.json
+!/mods/
+/mods/*
+!/mods/my-*/
+/mods/my-*/gpui-kit.d.ts
+/mods/my-*/jsconfig.json

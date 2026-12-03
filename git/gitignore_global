@@ -35,9 +35,15 @@ Thumbs.db
 .DS_Store
 
 # Run configurations
-#*.xml
+*.xml
 
-# context folders
-context/
+# Claude configurations
+# .claude/
 .claude/settings.local.json
 .pi/settings.json
+
+# Local notes and agent handoffs
+local_notes
+context
+CLAUDE.local.md
+kickoff-team-config.yaml
