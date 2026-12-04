@@ -76,11 +76,12 @@ alias week='date +%V'
 # Print each PATH entry on a separate line
 alias path='echo -e ${PATH//:/\\n}'
 
-# Get macOS Software Updates, update Homebrew and its installed packages
-alias update='sudo softwareupdate -i -a; brew update; brew upgrade; brew upgrade --cask; brew cleanup;tldr --update'
+# Get macOS Software Updates, update MacPorts and Homebrew's casks.
+# Homebrew 7 has no Intel bottles, so its formulae stay as installed; CLI tools move to MacPorts as they break.
+alias update='sudo softwareupdate -i -a; sudo port selfupdate; sudo port upgrade outdated; brew update; brew upgrade --cask; brew cleanup;tldr --update'
 
 # Check if I've got outdated versions of applications
-alias outdated='brew outdated'
+alias outdated='port outdated; brew outdated --cask'
 
 # IP addresses
 alias ip="dig +short myip.opendns.com @resolver1.opendns.com"
