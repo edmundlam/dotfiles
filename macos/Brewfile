@@ -53,8 +53,8 @@ cask 'rectangle'          # move and resize windows
 brew 'pyenv'
 brew 'pyenv-virtualenv'
 # brew 'node'
-brew 'chruby'
-brew 'ruby-install'
+# brew 'chruby'
+# brew 'ruby-install'
 
 # Tools for work
 # brew 'assume-role'
