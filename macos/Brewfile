@@ -9,7 +9,7 @@ brew 'yqrashawn/goku/goku', trusted: true  # Manage Karabiner configs with ease;
 
 
 # Install Binaries
-brew 'atuin'            # shell history on steroids
+# brew 'atuin'            # shell history on steroids  # moved to macos/ports.txt
 # brew 'bat'              # like 'cat', with highlighting, git support and pagination. From MacPorts on Intel: sudo port install bat
 brew 'coreutils'        # Those that come with macOS are outdated
 brew 'curl'
@@ -42,7 +42,7 @@ brew 'tldr'             # like 'man' but for lazy people with deadlines
 # brew 'tree'             # to display directories tree  # moved to macos/ports.txt
 # brew 'uv'               # An extremely fast Python package and project manager, written in Rust.  # moved to macos/ports.txt
 # brew 'wget'
-brew 'zoxide'           # a faster way to navigate your filesystem
+# brew 'zoxide'           # a faster way to navigate your filesystem  # moved to macos/ports.txt
 
 # Development
 # brew 'bfg'              # for that time the intern added passwords to the repo

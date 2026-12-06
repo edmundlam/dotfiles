@@ -23,6 +23,8 @@
 
     - description: Installing MacPorts packages from macos/ports.txt
       command: "grep -v '^#' ${DOTFILES}/macos/ports.txt | xargs sudo /opt/local/bin/port install"
+      stdout: true
+      stderr: true
 
     - description: Adding ZSH to list of acceptable shells
       command: "grep -qxF \"$(which zsh)\" /etc/shells || sudo sh -c \"echo $(which zsh) >> /etc/shells\""

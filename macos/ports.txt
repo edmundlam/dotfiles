@@ -1,4 +1,5 @@
 # MacPorts manifest for the Intel Mac. Installed by ./install; one port per line.
+atuin
 fd
 fzf
 gh
@@ -8,3 +9,4 @@ htop
 jq
 tree
 uv
+zoxide
