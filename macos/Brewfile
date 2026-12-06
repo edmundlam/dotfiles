@@ -12,12 +12,12 @@ brew 'yqrashawn/goku/goku', trusted: true  # Manage Karabiner configs with ease;
 # brew 'atuin'            # shell history on steroids  # moved to macos/ports.txt
 # brew 'bat'              # like 'cat', with highlighting, git support and pagination. From MacPorts on Intel: sudo port install bat
 brew 'coreutils'        # Those that come with macOS are outdated
-brew 'curl'
+# brew 'curl'  # moved to macos/ports.txt
 # brew 'erdtree'          # like `tree` but with nicer options
 # brew 'exa'              # like `ls`
 # brew 'fd'               # a nicer 'find'  # moved to macos/ports.txt
 # brew 'fzf'              # Fuzzy search  # moved to macos/ports.txt
-brew 'gawk'             # Like awk, but with a g. Not to be confused with the large bird of prey
+# brew 'gawk'             # Like awk, but with a g. Not to be confused with the large bird of prey  # moved to macos/ports.txt
 # brew 'git-delta'        # Provides much better diffs highlighting in the terminal. From MacPorts on Intel: sudo port install git-delta
 # brew 'gnu-sed'          # sed, but a better version than what ships with OSX
 # brew 'graphviz'         # graph/diagrams generation
@@ -35,7 +35,7 @@ cask 'rectangle'          # move and resize windows
 # brew 'rm-improved'      # a better rm, with trash support
 # brew 'starship'         # a minimalist CLI prompt
 # brew 'telnet'
-brew 'tldr'             # like 'man' but for lazy people with deadlines
+# brew 'tldr'             # like 'man' but for lazy people with deadlines  # moved to macos/ports.txt
 # brew 'tmux'
 # brew 'tmuxinator'
 # brew 'tokei'            # to quickly count lines of code, like cloc, but faster

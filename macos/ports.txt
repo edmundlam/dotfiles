@@ -1,12 +1,19 @@
 # MacPorts manifest for the Intel Mac. Installed by ./install; one port per line.
 atuin
+automake
+bison
+coreutils
+curl
 fd
 fzf
+gawk
 gh
 git
 git-lfs
 htop
 jq
+libtool
+tldr-cpp-client
 tree
 uv
 zoxide
