@@ -13,6 +13,8 @@ git-lfs
 htop
 jq
 libtool
+nodejs24
+npm11
 tldr-cpp-client
 tree
 uv
