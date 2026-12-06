@@ -113,6 +113,5 @@ fi
 [[ -d "$HOME/.lmstudio/bin" ]] && export PATH="$PATH:$HOME/.lmstudio/bin"  # LM Studio CLI (lms)
 
 eval "$(fzf --zsh)"
-eval "$(pyenv init -)"
 eval "$(atuin init zsh --disable-up-arrow)"
 eval "$(zoxide init --cmd cd zsh)"

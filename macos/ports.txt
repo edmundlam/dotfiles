@@ -3,7 +3,6 @@ atuin
 automake
 bison
 chruby
-coreutils
 curl
 fd
 fzf

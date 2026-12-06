@@ -11,7 +11,7 @@ cask 'hammerspoon'          # Take Karabiner's shortcuts and make the magic happ
 # Install Binaries
 # brew 'atuin'            # shell history on steroids  # moved to macos/ports.txt
 # brew 'bat'              # like 'cat', with highlighting, git support and pagination. From MacPorts on Intel: sudo port install bat
-brew 'coreutils'        # Those that come with macOS are outdated
+# brew 'coreutils'        # Those that come with macOS are outdated
 # brew 'curl'  # moved to macos/ports.txt
 # brew 'erdtree'          # like `tree` but with nicer options
 # brew 'exa'              # like `ls`
@@ -50,8 +50,8 @@ cask 'rectangle'          # move and resize windows
 # brew 'gh'               # GitHub on the CLI  # moved to macos/ports.txt
 # brew 'git'              # OSX's version is out of date  # moved to macos/ports.txt
 # brew 'git-lfs'          # git's large file system  # moved to macos/ports.txt
-brew 'pyenv'
-brew 'pyenv-virtualenv'
+# brew 'pyenv'
+# brew 'pyenv-virtualenv'
 # brew 'node'
 # brew 'chruby'
 # brew 'ruby-install'
