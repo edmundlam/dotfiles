@@ -2,6 +2,7 @@
 atuin
 automake
 bison
+chruby
 coreutils
 curl
 fd
@@ -15,6 +16,7 @@ jq
 libtool
 nodejs24
 npm11
+ruby-install
 tldr-cpp-client
 tree
 uv
