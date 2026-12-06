@@ -48,7 +48,7 @@ brew 'zoxide'           # a faster way to navigate your filesystem
 # brew 'bfg'              # for that time the intern added passwords to the repo
 # brew 'exercism'         # to submit code solutions to Exercism.io
 # brew 'gh'               # GitHub on the CLI  # moved to macos/ports.txt
-brew 'git'              # OSX's version is out of date
+# brew 'git'              # OSX's version is out of date  # moved to macos/ports.txt
 # brew 'git-lfs'          # git's large file system  # moved to macos/ports.txt
 brew 'pyenv'
 brew 'pyenv-virtualenv'
