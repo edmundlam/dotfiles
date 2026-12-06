@@ -52,7 +52,7 @@ cask 'rectangle'          # move and resize windows
 # brew 'git-lfs'          # git's large file system  # moved to macos/ports.txt
 brew 'pyenv'
 brew 'pyenv-virtualenv'
-brew 'node'
+# brew 'node'
 brew 'chruby'
 brew 'ruby-install'
 
