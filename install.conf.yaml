@@ -19,7 +19,10 @@
       command: "sudo --validate"
 
     # No Homebrew steps on Intel: Homebrew 7 does not support it, and `brew bundle` would build from source.
-    # CLI tools come from MacPorts by hand: sudo port install <port>
+    # CLI tools come from MacPorts, listed in macos/ports.txt.
+
+    - description: Installing MacPorts packages from macos/ports.txt
+      command: "grep -v '^#' ${DOTFILES}/macos/ports.txt | xargs sudo /opt/local/bin/port install"
 
     - description: Adding ZSH to list of acceptable shells
       command: "grep -qxF \"$(which zsh)\" /etc/shells || sudo sh -c \"echo $(which zsh) >> /etc/shells\""
