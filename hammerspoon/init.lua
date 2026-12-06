@@ -1,5 +1,5 @@
 -- Automagically™ recompile Karabiner's configs using Goku
-local gokuBin = hs.fs.attributes('/opt/homebrew/bin/goku') and '/opt/homebrew/bin/goku' or '/usr/local/bin/goku'
+local gokuBin = os.getenv('HOME') .. '/.local/bin/goku'
 gokuWatcher = hs.pathwatcher.new(os.getenv('HOME') .. '/.config/karabiner.edn/', function()
     output = hs.execute(gokuBin)
     hs.notify.new({ title = 'Karabiner Config', informativeText = output }):send()
