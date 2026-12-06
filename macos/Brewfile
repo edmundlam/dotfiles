@@ -20,12 +20,12 @@ brew 'fzf'              # Fuzzy search
 brew 'gawk'             # Like awk, but with a g. Not to be confused with the large bird of prey
 # brew 'git-delta'        # Provides much better diffs highlighting in the terminal. From MacPorts on Intel: sudo port install git-delta
 # brew 'gnu-sed'          # sed, but a better version than what ships with OSX
-brew 'graphviz'         # graph/diagrams generation
+# brew 'graphviz'         # graph/diagrams generation
 brew 'htop'
-brew 'httpie'           # to test HTTP calls from the CLI
+# brew 'httpie'           # to test HTTP calls from the CLI
 # brew 'hyperfine'        # a benchmarking tool
 # brew 'imgcat'           # like 'cat', but for images
-brew 'jq'               # When you want to manipulate JSON piped from httpie
+brew 'jq'               # When you want to manipulate JSON
 # brew 'mackup'           # to sync my Mac configs
 # brew 'mas'              # to install Mac App Store apps from the CLI
 # brew 'mise'             # an alternative to `asdf`, a version manager for all dev envs (replaces `pyenv`, `rbenv`, etc)
@@ -41,12 +41,12 @@ brew 'tldr'             # like 'man' but for lazy people with deadlines
 # brew 'tokei'            # to quickly count lines of code, like cloc, but faster
 brew 'tree'             # to display directories tree
 brew 'uv'               # An extremely fast Python package and project manager, written in Rust.
-brew 'wget'
+# brew 'wget'
 brew 'zoxide'           # a faster way to navigate your filesystem
 
 # Development
-brew 'bfg'              # for that time the intern added passwords to the repo
-brew 'exercism'         # to submit code solutions to Exercism.io
+# brew 'bfg'              # for that time the intern added passwords to the repo
+# brew 'exercism'         # to submit code solutions to Exercism.io
 brew 'gh'               # GitHub on the CLI
 brew 'git'              # OSX's version is out of date
 brew 'git-lfs'          # git's large file system
