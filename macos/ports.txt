@@ -16,6 +16,8 @@ jq
 libtool
 nodejs24
 npm11
+postgresql18
+py313-awscli2
 ruby-install
 tldr-cpp-client
 tree
