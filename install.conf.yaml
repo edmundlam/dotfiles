@@ -26,6 +26,12 @@
       stdout: true
       stderr: true
 
+    - description: Selecting postgresql18 as the default postgresql
+      command: "sudo /opt/local/bin/port select --set postgresql postgresql18"
+
+    - description: Selecting py313-awscli2 as the default awscli
+      command: "sudo /opt/local/bin/port select --set awscli py313-awscli2"
+
     - description: Adding ZSH to list of acceptable shells
       command: "grep -qxF \"$(which zsh)\" /etc/shells || sudo sh -c \"echo $(which zsh) >> /etc/shells\""
 
