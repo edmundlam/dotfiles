@@ -10,7 +10,9 @@ This repo holds Edmund's personal macOS dotfiles. It is public, so it must not c
 
 1. **clean** removes broken symlinks in `~`.
 2. **link** symlinks files in `~` and `~/.config` to this repo. To add a config, add a `link` entry.
-3. **shell** installs Homebrew, runs `brew bundle --file=macos/Brewfile`, makes zsh the default shell and clones the zsh plugins into `zsh/plugins/` (gitignored).
+3. **shell** makes zsh the default shell and clones the zsh plugins into `zsh/plugins/` (gitignored). On `mac-2019` it installs no packages. Install CLI tools by hand with MacPorts (`sudo port install <port>`). `bat` and `git-delta` are commented out in `macos/Brewfile` for that reason, and the `update` and `outdated` aliases in `zsh/aliases.zsh` use `port` for formulae and `brew` for casks. On `master` this phase also installs Homebrew and runs `brew bundle --file=macos/Brewfile`.
+
+`./install --except shell` runs only `clean` and `link`. Dotbot has no dry run for shell steps, so a full `./install` runs `sudo`, edits `/etc/shells` and runs `chsh`.
 
 There is no build or test suite. Check edits as follows:
 
