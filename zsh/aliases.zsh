@@ -78,7 +78,8 @@ alias path='echo -e ${PATH//:/\\n}'
 
 # Get macOS Software Updates, update MacPorts and Homebrew's casks.
 # Homebrew 7 has no Intel bottles, so its formulae stay as installed; CLI tools move to MacPorts as they break.
-alias update='sudo softwareupdate -i -a; sudo port selfupdate; sudo port upgrade outdated; sudo npm i -g pnpm; uv tool upgrade --all; brew update; brew upgrade --cask; brew cleanup;tldr --update'
+# Disabled for now: it upgrades every outdated cask at once, including risky ones (docker-desktop, pycharm, gimp, karabiner-elements). Re-enable once casks are current.
+# alias update='sudo softwareupdate -i -a; sudo port selfupdate; sudo port upgrade outdated; sudo npm i -g pnpm; uv tool upgrade --all; brew update; brew upgrade --cask; brew cleanup;tldr --update'
 
 # Check if I've got outdated versions of applications
 alias outdated='port outdated; brew outdated --cask'
