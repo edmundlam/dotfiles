@@ -90,7 +90,7 @@ cask 'stats'            # menu bar system monitor
 cask 'steam'
 # cask 'darktable'      # arm64-only and disabled upstream; the installed 5.2.0 stays on this Intel Mac
 cask 'herdr-app' if Hardware::CPU.arm?  # Terminals and coding agents, ~/.config/herdr-app (Apple Silicon only)
-cask 'claude-code'
+# Claude Code: installed with the native installer to ~/.local/bin/claude, not as a cask
 
 # Fonts
 cask 'font-fira-code'
