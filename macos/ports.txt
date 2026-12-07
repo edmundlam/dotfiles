@@ -10,9 +10,11 @@ gawk
 gh
 git
 git-lfs
+gmp
 htop
 jq
 libtool
+libyaml
 nodejs24
 npm11
 postgresql18
