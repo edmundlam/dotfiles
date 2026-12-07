@@ -1,9 +1,15 @@
 # MacPorts manifest for the Intel Mac. Installed by ./install; one port per line.
+arm-none-eabi-gcc
 atuin
 automake
+avr-gcc
+avr-libc
+avrdude
 bison
 chruby
 curl
+dfu-programmer
+dfu-util
 fd
 fzf
 gawk
