@@ -41,8 +41,9 @@ The checks print reload warnings, but they still pass. Add a line to `herdr-app/
 - `mv` and `rm` are aliased to `-i` in `zsh/aliases.zsh`. In scripts, use `command mv` and `command rm`.
 - Tools rewrite tracked files. Sourcetree rewrites `git/gitconfig`, and installers such as LM Studio append absolute home paths to `zshrc`. Review those diffs before committing, and use `~` or `$HOME` instead of `/Users/...`.
 - Quit Herdr before checking out a commit without `herdr-app/`, such as one older than the Herdr merge or on `mac-2019`. Git deletes the config, Herdr writes default `keys.json` and `settings.json`, and those untracked files then block `git pull`.
-- The `mac-2019` branch is for the Intel Mac Pro and is not merged. Issue #4 covers bringing it onto `master`. Read that issue before changing `Brewfile`, `zshrc`, `gitconfig`, `gitignore_global` or `hammerspoon/`. Herdr's cask and the hardcoded `/opt/homebrew` paths are Apple Silicon only.
+- The `mac-2019` branch is for the 2019 Intel MacBook Pro and stays separate from `master` on purpose (decided in issue #4). Herdr's cask and the hardcoded `/opt/homebrew` paths are Apple Silicon only.
+- **Before making a change the user might want on both Macs**, read `docs/branch-workflow.md`. It says which branch the change goes on and how it reaches the other one. This applies most to `Brewfile`, `zshrc`, `gitconfig`, `gitignore_global`, `aliases.zsh` and `hammerspoon/`. If it is unclear whether a change is shared, ask.
 
 ## Workflow
 
-Branch off `master` and open a draft PR. PRs are squash-merged.
+Branch off `master` and open a draft PR. PRs are squash-merged. On `mac-2019`, Intel-only changes are committed directly to the branch. See `docs/branch-workflow.md`.
