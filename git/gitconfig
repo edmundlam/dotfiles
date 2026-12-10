@@ -11,7 +11,6 @@
     logos = log --oneline \
               --format='%C(yellow)%h%x09%Cgreen%ad%x09%Creset%s' \
               --date=short
-    local-clean = remote update --prune | git branch -vv | awk '/: gone]/{print }'
 
     # View the current working tree status using the short format
     s = status -s
@@ -108,7 +107,7 @@
     # a line
     whitespace = space-before-tab,trailing-space
 
-    editor = vim
+    editor = subl -w
     pager = less
     autocrlf = input
 
@@ -201,7 +200,7 @@
 [user]
     email = 2623895+edmundlam@users.noreply.github.com
     name = Edmund Lam
-    signingkey = /Users/elam/.ssh/id_elam.pub
+    signingkey = ~/.ssh/id_elam.pub
 [gpg]
     format = ssh
 

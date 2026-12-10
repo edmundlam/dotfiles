@@ -85,6 +85,7 @@ plugins=(
 
 
 # Activate Oh-My-Zsh
+fpath+=~/.zfunc
 source $ZSH/oh-my-zsh.sh
 
 # User configuration
@@ -105,8 +106,6 @@ eval "$(atuin init zsh --disable-up-arrow)"
 
 # You may need to manually set your language environment
 # export LANG=en_US.UTF-8
-
-fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 zstyle ':completion:*' menu select
 
