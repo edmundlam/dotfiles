@@ -5,6 +5,13 @@ What changed in my Herdr setup, newest first. `AGENTS.local.md` describes how it
 Everything runs from clones of Herdr's shipped layout and mods (`my-layout`, `my-agents`, `my-menu`, `my-spaces`),
 so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layout.switch '{"name":"main"}'`.
 
+## 2026-12-15
+
+### Changed
+
+- **Herdr is built from the v0.1.21 release on this Mac.** Herdr publishes no Intel build, so the clone at `~/workspace/github/herdr-app` is checked out at the release tag and installed with `ZIG=/opt/local/bin/zig-0.16 bash scripts/install-macos`. The build needs Zig 0.16 exactly; the unversioned `zig` port is 0.17 and fails.
+- **Self-updates are off** (`"updates": "off"` in `settings.json`), so a future Intel build cannot replace the compiled one.
+
 ## 2026-12-01
 
 ### New

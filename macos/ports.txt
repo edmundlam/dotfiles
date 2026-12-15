@@ -29,4 +29,5 @@ ruby-install
 tldr-cpp-client
 tree
 uv
+zig-0.16
 zoxide
