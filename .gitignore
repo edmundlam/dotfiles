@@ -6,3 +6,7 @@ vim/plugin
 # To add git credentials, custom commands, private aliases, etc.
 zsh/extra.zsh
 zsh/plugins
+
+# Claude Code: track only shared project config
+.claude/*
+!.claude/skills/
