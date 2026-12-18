@@ -2,8 +2,15 @@
 
 What changed in my Herdr setup, newest first. `AGENTS.local.md` describes how it works; the code is in this folder.
 
-Everything runs from clones of Herdr's shipped layout and mods (`my-layout`, `my-agents`, `my-menu`, `my-spaces`),
+Everything runs from clones of Herdr's shipped layout and mods (`my-layout`, `my-agents`, `my-menu`, `my-spaces`, `my-files`),
 so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layout.switch '{"name":"main"}'`.
+
+## 2026-12-18
+
+### New
+
+- **Right-click a file or folder in the Files tab** for Insert `@path` (pastes `@<relative path> ` into the focused
+  terminal through the clipboard, without Enter), Copy relative path and Copy absolute path.
 
 ## 2026-12-15
 
