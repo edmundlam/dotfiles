@@ -7,5 +7,6 @@ vim/plugin
 zsh/extra.zsh
 zsh/plugins
 
-# Private agent plans
-.claude/plans
+# Claude Code: track only shared project config
+.claude/*
+!.claude/skills/
