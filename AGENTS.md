@@ -46,4 +46,4 @@ The checks print reload warnings, but they still pass. Add a line to `herdr-app/
 
 ## Workflow
 
-Branch off `master` and open a draft PR. PRs are squash-merged. On `mac-2019`, Intel-only changes are committed directly to the branch. See `docs/branch-workflow.md`.
+Shared changes go to `master`, either through a draft PR (squash-merged) or as a direct push for small changes. On `mac-2019`, Intel-only changes are committed directly to the branch. See `docs/branch-workflow.md`.

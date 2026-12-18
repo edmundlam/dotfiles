@@ -21,8 +21,10 @@ If it is unclear which row applies, ask the user before editing.
 ## A shared change
 
 1. Update local `master`: `git checkout master && git pull`.
-2. Branch off `master`, make the change, and open a draft PR. PRs are squash-merged.
-3. After the merge, update `master` again and run `git checkout mac-2019 && git merge master`.
+2. Make the change in one of two ways:
+   - **PR:** branch off `master`, commit, and open a draft PR. PRs are squash-merged. Use this when the change needs review or spans several commits.
+   - **Direct:** commit on `master` and push. Use this for small, self-contained changes such as a `.gitignore` entry or a doc fix.
+3. After the PR merges or the push lands, update `master` again and run `git checkout mac-2019 && git merge master`.
 4. Resolve conflicts in files both branches edit, usually `macos/Brewfile`, `zsh/aliases.zsh` and `zsh/zshrc`. Keep the Intel side of each Intel-only hunk.
 5. Push `mac-2019`.
 
@@ -30,9 +32,9 @@ If it is unclear which row applies, ask the user before editing.
 
 Never merge `mac-2019` into `master`, because that would bring the whole Intel setup with it.
 
-1. Branch off an up-to-date `master`.
+1. Update `master`. For a PR, branch off it; for a direct push, work on it.
 2. Cherry-pick the commit with `git cherry-pick <commit>`, or take a whole shared file with `git checkout mac-2019 -- <path>`. If the commit mixes shared and Intel-only lines, apply only the shared hunks by hand.
-3. Open a PR to `master`, then merge `master` back into `mac-2019` as above. Git sees the change is already there, so it does not conflict.
+3. Open a PR to `master` or push `master` directly, then merge `master` back into `mac-2019` as above. Git sees the change is already there, so it does not conflict.
 
 Commit shared and Intel-only changes separately. A mixed commit cannot be cherry-picked as it is.
 
