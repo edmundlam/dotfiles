@@ -29,4 +29,7 @@ git deletes these files, and a running Herdr replaces them with its defaults.
 - `my-layout`'s Files panel uses `mods/my-files/` (clone of `files`). Right-click a row: Insert `@path` (copies `@<relative path> ` and runs
   `terminal.paste` into the focused terminal, so it replaces the clipboard; `hc send` would press Enter), Copy relative path,
   Copy absolute path (`openFileMenu` / `fileMenu` in `main.js`, a popup copy like `my-agents`' menu).
+  Mouse back/forward over the Files panel move through its views (tree, then each opened file) instead of terminals:
+  `my-files` sets shared `my-files.hovered`, and `my-agents` passes `back`/`forward` on to `my-files.back`/`.forward`.
+  `ViewHistory` in `mods/my-files/history.js`; check it with `node mods/my-files/history.check.mjs`. The header's ← is back too.
 - Clones don't get Herdr updates. To go back: `herdr-app do layout.switch '{"name":"main"}'`.

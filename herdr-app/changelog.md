@@ -11,6 +11,8 @@ so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layo
 
 - **Right-click a file or folder in the Files tab** for Insert `@path` (pastes `@<relative path> ` into the focused
   terminal through the clipboard, without Enter), Copy relative path and Copy absolute path.
+- **Mouse back/forward in the Files tab.** With the pointer over the Files panel, the mouse buttons go back and forward
+  between the tree and the files you opened; elsewhere they still move between terminals.
 
 ## 2026-12-15
 

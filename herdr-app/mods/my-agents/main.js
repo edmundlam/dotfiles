@@ -125,6 +125,7 @@ export default class Agents extends View {
         const command = await nextCommand();
         if (command === "copy-focused") { this.copyFocusedAgentId(); continue; }
         if (command !== "back" && command !== "forward") continue;
+        if (shared("my-files.hovered")) { run(`my-files.${command}`); continue; }
         const live = new Set(terminals().filter((t) => t.state === "live").map((t) => t.address));
         const target = this.history[command]((address) => live.has(address));
         if (target) run("pane.focus", { terminal: target });
