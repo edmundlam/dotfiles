@@ -1,7 +1,8 @@
 // A lazy file browser for the focused pane's folder, with bounded read-only previews.
 import { View, div, svg } from "gpui-kit";
 import { v_flex, h_flex, Editor, EditorState } from "gpui-base";
-import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, run, notify, openOverlay, closeOverlay } from "herdr";
+import { ViewHistory } from "./history.js";
+import { spaces, panes, focused, exec, readTextFile, watchFolder, theme, settings, window, props, run, notify, openOverlay, closeOverlay, setShared, nextCommand } from "herdr";
 
 async function copyText(text) {
   const copied = await exec("sh", ["-c", 'printf %s "$1" | pbcopy', "_", text]);
@@ -92,6 +93,14 @@ export default class Files extends View {
   init(_props, cx) {
     if (props()?.fileMenu) return;
     this.saved = new Map();
+    this.views = new ViewHistory();
+    // "my-files.back" / "my-files.forward": my-agents passes the mouse back/forward buttons here while the pointer is over this panel.
+    cx.spawn(async cx => {
+      for (;;) {
+        const command = await nextCommand();
+        if (command === "back" || command === "forward") this.go(command, cx);
+      }
+    });
     this.entries = new Map(); this.folders = new Set(); this.pending = new Set(); this.marks = {};
     this.refresh(cx);
     cx.timer.every(500, cx => this.refreshIfDue(cx));
@@ -152,9 +161,9 @@ export default class Files extends View {
       }
       const saved = this.saved.get(next);
       this.context = { key: next, cwd, on, dirtyAt: 0 }; this.root = cwd; this.on = on; this.entries = new Map(); this.folders = new Set(saved?.folders);
-      this.pending = new Set(); this.marks = {}; this.show(null); this.error = null; this.limited = false;
+      this.pending = new Set(); this.marks = {}; this.show(null); this.views = new ViewHistory(); this.error = null; this.limited = false;
       this.loading = false;
-      if (saved?.file) this.show(saved.file, cx);
+      if (saved?.file) this.open(saved.file, cx);
     }
     const context = this.context;
     const now = Date.now();
@@ -237,6 +246,18 @@ export default class Files extends View {
     cx.notify();
   }
 
+  open(path, cx) {
+    this.views.open(this.file ?? null, path);
+    this.show(path, cx);
+  }
+
+  go(direction, cx) {
+    const view = this.views[direction](this.file ?? null);
+    if (view === undefined) return;
+    this.show(view, cx);
+    cx.notify();
+  }
+
   show(path, cx) {
     this.code?.release(); this.code = null; this.file = path; this.fileError = null;
     if (!path || !cx) return;
@@ -262,7 +283,7 @@ export default class Files extends View {
       if (out.length >= TOTAL) break;
       const path = prefix ? `${prefix}/${entry.name}` : entry.name, open = this.folders.has(path), mark = this.marks[under(this.root, path)];
       out.push(h_flex().id(`file-${path}`).h(28).flex_none().pl(8 + depth * 18).pr(8).gap(7).items_center().rounded(7).cursor_pointer().hover(s => s.bg(t.hover))
-        .on_click((_e, cx) => entry.dir ? this.toggle(path, cx) : this.show(path, cx))
+        .on_click((_e, cx) => entry.dir ? this.toggle(path, cx) : this.open(path, cx))
         .on_mouse_down("right", (_e, cx) => { cx.stop_propagation(); this.openFileMenu(path); })
         .child(entry.dir ? svg(`mods/my-files/chevron-${open ? "down" : "right"}.svg`).size(12).flex_none().text_color(t.dim) : div().w(12).flex_none())
         .child(svg(`mods/my-files/${entry.dir ? "folder" : "file"}.svg`).size(14).flex_none().text_color(t.muted))
@@ -318,12 +339,12 @@ export default class Files extends View {
     const t = theme();
     const font = this.code ? settings() : null;
     const bare = props()?.bare === true;
-    return v_flex().id("files").size_full().min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
+    return v_flex().id("files").size_full().on_hover(hovered => setShared("my-files.hovered", hovered)).min_h(0).overflow_hidden().text_color(t.foreground).text_size(13)
       .when(!bare, el => el.rounded(10).bg(t.background).border_1().border_color(t.border))
       .child(h_flex().h(bare ? 32 : 42).flex_none().px(14).gap(8).items_center()
         .when(bare, el => el.text_size(12.5))
         .when(!bare, el => el.border_b(1).border_color(t.border))
-        .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => { this.show(null); cx.notify(); }).child("←")))
+        .when(Boolean(this.file), el => el.child(div().id("files-back").w(20).cursor_pointer().text_color(t.muted).on_click((_e, cx) => this.go("back", cx)).child("←")))
         .child((bare ? div().font_medium() : div().font_semibold()).child("Files"))
         .child(div().flex_1().min_w(0).truncate().text_right().text_size(bare ? 12.5 : 12).text_color(t.dim).child(this.file ?? this.root?.split(/[\\/]/).pop() ?? "")))
       .when(!this.file, el => el.child(v_flex().id("files-tree").flex_1().min_h(0).overflow_y_scrollbar().p(6).children(this.rows("", 0, [], t))
