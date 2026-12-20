@@ -5,6 +5,14 @@ What changed in my Herdr setup, newest first. `AGENTS.local.md` describes how it
 Everything runs from clones of Herdr's shipped layout and mods (`my-layout`, `my-agents`, `my-menu`, `my-spaces`, `my-files`),
 so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layout.switch '{"name":"main"}'`.
 
+## 2026-12-19
+
+### Changed
+
+- **Copy agent ID copies the session's address now.** The hover button, the right-click item (now "Copy agent address")
+  and F8 copy `uds:/tmp/cc-socks/<pid>.sock`, which `SendMessage` accepts. Claude Code 2.1.345 made session names
+  auto titles that change mid-session, and an old name stops working (anthropics/claude-code#117533).
+
 ## 2026-12-18
 
 ### New

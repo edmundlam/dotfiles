@@ -5,27 +5,29 @@ import { v_flex, h_flex } from "gpui-base";
 import { FocusHistory } from "./history.js";
 import { agents, terminals, panes, focused, spaces, run, theme, shared, setShared, setAgentOrder, openOverlay, closeOverlay, props, window, layout, hc, exec, home, notify, nextCommand } from "herdr";
 
-// The name other Claude Code sessions use to message this one (SendMessage / ListAgents), e.g. "local-assistant-0e".
+// The address other Claude Code sessions can message this one at with SendMessage, e.g. "uds:/tmp/cc-socks/72932.sock".
+// Not the session name: since Claude Code 2.1.345 that is an auto title that changes mid-session, and an old name stops
+// resolving (anthropics/claude-code#117533). The socket address lasts as long as the session's process.
 // Claude Code writes ~/.claude/sessions/<pid>.json for each running session; the terminal's foreground program is that pid.
-async function claudeAgentId(address) {
+async function claudeAgentAddress(address) {
   const terminal = JSON.parse((await hc(["get", address, "--json"])).stdout);
   const pid = terminal.foreground?.pid;
   if (!pid) throw new Error("no foreground program");
   const session = await exec("cat", [`${home()}/.claude/sessions/${pid}.json`]);
   if (session.code !== 0) throw new Error("no Claude session file for pid " + pid);
-  const name = JSON.parse(session.stdout).name;
-  if (!name) throw new Error("session has no name yet");
-  return name;
+  const socket = JSON.parse(session.stdout).messagingSocketPath;
+  if (!socket) throw new Error("session has no messaging socket");
+  return `uds:${socket}`;
 }
 
-async function copyClaudeAgentId(address) {
+async function copyClaudeAgentAddress(address) {
   try {
-    const name = await claudeAgentId(address);
-    const copied = await exec("sh", ["-c", 'printf %s "$1" | pbcopy', "_", name]);
+    const target = await claudeAgentAddress(address);
+    const copied = await exec("sh", ["-c", 'printf %s "$1" | pbcopy', "_", target]);
     if (copied.code !== 0) throw new Error(copied.stderr || "pbcopy failed");
-    notify({ title: `Copied ${name}`, level: "success", timeout: 2000 });
+    notify({ title: `Copied ${target}`, level: "success", timeout: 2000 });
   } catch (error) {
-    notify({ title: "Couldn't copy the Claude agent ID", body: String(error?.message ?? error), level: "error" });
+    notify({ title: "Couldn't copy the Claude agent address", body: String(error?.message ?? error), level: "error" });
   }
 }
 
@@ -123,7 +125,7 @@ export default class Agents extends View {
     cx.spawn(async (cx) => {
       for (;;) {
         const command = await nextCommand();
-        if (command === "copy-focused") { this.copyFocusedAgentId(); continue; }
+        if (command === "copy-focused") { this.copyFocusedAgentAddress(); continue; }
         if (command !== "back" && command !== "forward") continue;
         if (shared("my-files.hovered")) { run(`my-files.${command}`); continue; }
         const live = new Set(terminals().filter((t) => t.state === "live").map((t) => t.address));
@@ -134,11 +136,11 @@ export default class Agents extends View {
     });
   }
 
-  // "my-agents.copy-focused" (F8 in keys.json): copies the focused pane's Claude agent ID; other panes get a notice.
-  copyFocusedAgentId() {
+  // "my-agents.copy-focused" (F8 in keys.json): copies the focused pane's Claude agent address; other panes get a notice.
+  copyFocusedAgentAddress() {
     const f = focused();
     const a = agents().find((a) => a.address === f?.agent || a.address === f?.terminal);
-    if (a?.app === "claude-code" && !a.address.includes("/")) copyClaudeAgentId(a.address);
+    if (a?.app === "claude-code" && !a.address.includes("/")) copyClaudeAgentAddress(a.address);
     else notify({ title: "Not a local Claude session", level: "info", timeout: 2000 });
   }
 
@@ -236,7 +238,7 @@ export default class Agents extends View {
     const items = [
       ["Rename tab", glyph("mods/workspace-chrome/square-pen.svg"), () => openOverlay({ mod: "prompt", kind: "dialog", width: 420, height: 210,
         props: { title: "Rename tab", value: a.tabName ?? "", command: { name: "tab.rename", args: { id: a.tab } } } })],
-      ...(a.claude ? [["Copy agent ID", glyph("mods/my-agents/copy.svg"), () => copyClaudeAgentId(a.address), true]] : []),
+      ...(a.claude ? [["Copy agent address", glyph("mods/my-agents/copy.svg"), () => copyClaudeAgentAddress(a.address), true]] : []),
       [a.pinned ? "Unpin" : "Pin to the top", glyph(`mods/workspace-chrome/${a.pinned ? "pin-off" : "pin"}.svg`),
         () => run("terminal.pin", { terminal: a.address, pinned: !a.pinned })],
       ["New terminal here", glyph("mods/workspace-chrome/terminal.svg"), () => newTab({})],
@@ -453,10 +455,10 @@ export default class Agents extends View {
         .text_color(t.dim)
         .cursor_pointer()
         .hover((s) => s.bg(t.hover).text_color(t.foreground))
-        .tooltip("Copy Claude agent ID")
+        .tooltip("Copy Claude agent address")
         .on_click((_e, cx) => {
           cx.stop_propagation();
-          copyClaudeAgentId(a.address);
+          copyClaudeAgentAddress(a.address);
         })
         .child(svg("mods/my-agents/copy.svg").size(13));
       // Under a space header the space goes without saying; an automatic tab number says nothing.
