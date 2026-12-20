@@ -21,7 +21,7 @@ git deletes these files, and a running Herdr replaces them with its defaults.
 - `my-layout` also uses `my-spaces` (clone of `spaces`) whose right-click opens `my-menu` (clone of `menu`), where the
   space menu's item is "Rename space" with the current name prefilled. The tab bar still uses Herdr's `menu`.
 - Right-click an agent row in `my-agents`: menu with Rename tab (prompt prefilled with the shown name), Copy agent address, Pin/Unpin, New terminal here,
-  New Claude session here (both name the tab `(new) <folder>`), Close (`pane.close`) (`openAgentMenu` / `agentMenu` in `main.js`, a popup copy like the sort menu).
+  New Claude session here (the terminal's tab is named `(new) <folder>`; the Claude tab stays unnamed so it follows the session title), Close (`pane.close`) (`openAgentMenu` / `agentMenu` in `main.js`, a popup copy like the sort menu).
 - Back/forward focus history: `mods/my-agents/history.js` (`FocusHistory`) records each focused terminal on render;
   `keys.json` binds `f18` / `f19` to `my-agents.back` / `my-agents.forward` (ctrl-opt-cmd-arrows clash with Rectangle).
   Hammerspoon (`~/.hammerspoon/init.lua`, `herdrMouseNav` eventtap) turns the mouse back/forward buttons into F18/F19
