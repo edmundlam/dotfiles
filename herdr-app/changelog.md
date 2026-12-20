@@ -9,6 +9,8 @@ so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layo
 
 ### Changed
 
+- **New Claude session here opens an unnamed tab.** The tab shows its number until Claude titles the session, then
+  follows the session's title. New terminal here still names its tab `(new) <folder>`.
 - **Copy agent ID copies the session's address now.** The hover button, the right-click item (now "Copy agent address")
   and F8 copy `uds:/tmp/cc-socks/<pid>.sock`, which `SendMessage` accepts. Claude Code 2.1.345 made session names
   auto titles that change mid-session, and an old name stops working (anthropics/claude-code#117533).

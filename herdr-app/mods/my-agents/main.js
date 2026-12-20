@@ -231,9 +231,10 @@ export default class Agents extends View {
     const close = () => closeOverlay(props().overlay);
     // [label, icon, action, async]. The popup closes before a sync action, so a dialog it opens gets the keyboard
     // at once. An async action keeps the popup open until it settles: closing a mod copy cancels its pending calls.
-    // New tabs are named after the agent's folder ("(new) ai-agents-service"), not numbered.
+    // A new terminal's tab is named after its folder ("(new) ai-agents-service"), not numbered. A Claude tab stays
+    // unnamed so it follows the session's title, as the tab bar and title() do for unnamed tabs.
     const place = a.folder?.split("/").filter(Boolean).pop();
-    const newTab = (extra) => run("tab.new", { space: a.space, folder: a.folder, ...(place ? { name: `(new) ${place}` } : {}), ...extra });
+    const newTab = (extra) => run("tab.new", { space: a.space, folder: a.folder, ...extra });
     const glyph = (path) => svg(path).size(14).flex_none().text_color(t.muted);
     const items = [
       ["Rename tab", glyph("mods/workspace-chrome/square-pen.svg"), () => openOverlay({ mod: "prompt", kind: "dialog", width: 420, height: 210,
@@ -241,7 +242,7 @@ export default class Agents extends View {
       ...(a.claude ? [["Copy agent address", glyph("mods/my-agents/copy.svg"), () => copyClaudeAgentAddress(a.address), true]] : []),
       [a.pinned ? "Unpin" : "Pin to the top", glyph(`mods/workspace-chrome/${a.pinned ? "pin-off" : "pin"}.svg`),
         () => run("terminal.pin", { terminal: a.address, pinned: !a.pinned })],
-      ["New terminal here", glyph("mods/workspace-chrome/terminal.svg"), () => newTab({})],
+      ["New terminal here", glyph("mods/workspace-chrome/terminal.svg"), () => newTab(place ? { name: `(new) ${place}` } : {})],
       ["New Claude session here", image("icons/claude.svg").w(14).h(14).flex_none(), () => newTab({ argv: ["claude"] })],
       ["Close", glyph("mods/workspace-chrome/x.svg"), () => run("pane.close", { pane: a.pane })],
     ];
