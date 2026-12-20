@@ -10,15 +10,17 @@ git deletes these files, and a running Herdr replaces them with its defaults.
 
 - Active layout: `my-layout`, a clone of `main` whose agents block uses `my-agents` instead of `agents`.
 - `mods/my-agents/`: a clone of the shipped `agents` mod. Added a copy button (`copy.svg`) on hovered Claude Code rows
-  that copies the session's Claude Code agent ID (the name `ListAgents` / `SendMessage` use, e.g. `dotfiles-0e`).
-  Lookup: `hc get <terminal> --json` → `.foreground.pid` → `~/.claude/sessions/<pid>.json` → `.name` → `pbcopy`.
+  that copies the session's messaging address, e.g. `uds:/tmp/cc-socks/72932.sock`; `SendMessage` accepts it as `to`.
+  Lookup: `hc get <terminal> --json` → `.foreground.pid` → `~/.claude/sessions/<pid>.json` → `.messagingSocketPath` →
+  `uds:` prefix → `pbcopy`. Not `.name`: since Claude Code 2.1.345 that's an auto title that changes mid-session, and an
+  old name stops resolving (anthropics/claude-code#117533, #118135). The `uds:` form is only half documented (#90538).
   Local terminals only. The button's click calls `stop_propagation`, so clicking the row still focuses the agent.
-- `keys.json` binds `f8` to `my-agents.copy-focused`: `copyFocusedAgentId` in `main.js` copies the focused pane's
-  Claude agent ID (same lookup as the button) or notifies "Not a local Claude session". Needs the sidebar shown.
+- `keys.json` binds `f8` to `my-agents.copy-focused`: `copyFocusedAgentAddress` in `main.js` copies the focused pane's
+  Claude agent address (same lookup as the button) or notifies "Not a local Claude session". Needs the sidebar shown.
   Backup: `keys.json.bak-2026-12-01-f8`.
 - `my-layout` also uses `my-spaces` (clone of `spaces`) whose right-click opens `my-menu` (clone of `menu`), where the
   space menu's item is "Rename space" with the current name prefilled. The tab bar still uses Herdr's `menu`.
-- Right-click an agent row in `my-agents`: menu with Rename tab (prompt prefilled with the shown name), Copy agent ID, Pin/Unpin, New terminal here,
+- Right-click an agent row in `my-agents`: menu with Rename tab (prompt prefilled with the shown name), Copy agent address, Pin/Unpin, New terminal here,
   New Claude session here (both name the tab `(new) <folder>`), Close (`pane.close`) (`openAgentMenu` / `agentMenu` in `main.js`, a popup copy like the sort menu).
 - Back/forward focus history: `mods/my-agents/history.js` (`FocusHistory`) records each focused terminal on render;
   `keys.json` binds `f18` / `f19` to `my-agents.back` / `my-agents.forward` (ctrl-opt-cmd-arrows clash with Rectangle).

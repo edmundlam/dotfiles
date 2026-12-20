@@ -14,6 +14,12 @@ so Herdr updates don't reach them. To go back to stock Herdr: `herdr-app do layo
 - **Mouse back/forward in the Files tab.** With the pointer over the Files panel, the mouse buttons go back and forward
   between the tree and the files you opened; elsewhere they still move between terminals.
 
+### Changed
+
+- **Copy agent ID copies the session's address now.** The hover button, the right-click item (now "Copy agent address")
+  and F8 copy `uds:/tmp/cc-socks/<pid>.sock`, which `SendMessage` accepts. Claude Code 2.1.345 made session names
+  auto titles that change mid-session, and an old name stops working (anthropics/claude-code#117533).
+
 ## 2026-12-01
 
 ### New
