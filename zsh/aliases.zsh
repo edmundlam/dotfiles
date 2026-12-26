@@ -38,9 +38,12 @@ alias ldot='ls -ld .*'
 alias grep='grep --color'
 
 # Prompt for confirmation before overwriting or deleting a file when copying/moving
-alias mv='mv -i'
-alias cp='cp -i'
-alias rm='rm -i'
+# Skipped in Claude Code shells: no tty, so the prompt reads EOF and silently skips the operation
+if [[ -z $CLAUDECODE ]]; then
+  alias mv='mv -i'
+  alias cp='cp -i'
+  alias rm='rm -i'
+fi
 
 # Show/hide hidden files in Finder
 alias hide='defaults write com.apple.finder AppleShowAllFiles -bool false && killall Finder'
