@@ -38,7 +38,7 @@ The checks print reload warnings, but they still pass. Add a line to `herdr-app/
 
 ## Gotchas
 
-- `mv` and `rm` are aliased to `-i` in `zsh/aliases.zsh`. In scripts, use `command mv` and `command rm`.
+- `cp`, `mv` and `rm` are aliased to `-i` in `zsh/aliases.zsh`, except in shells where `CLAUDECODE` is set. Without a tty the prompt reads EOF, skips the operation and still exits 0. Agents that do not set `CLAUDECODE` must call `command cp`, `command mv` and `command rm`.
 - Tools rewrite tracked files. Sourcetree rewrites `git/gitconfig`, and installers such as LM Studio append absolute home paths to `zshrc`. Review those diffs before committing, and use `~` or `$HOME` instead of `/Users/...`.
 - Quit Herdr before checking out a commit without `herdr-app/`, such as one older than the Herdr merge or on `mac-2019`. Git deletes the config, Herdr writes default `keys.json` and `settings.json`, and those untracked files then block `git pull`.
 - The `mac-2019` branch is for the 2019 Intel MacBook Pro and stays separate from `master` on purpose (decided in issue #4). Herdr's cask and the hardcoded `/opt/homebrew` paths are Apple Silicon only.
